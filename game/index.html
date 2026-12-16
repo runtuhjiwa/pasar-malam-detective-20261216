@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasar Malam Detective — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="logo">🔍</div>
+      <div>
+        <h1>Pasar Malam Detective</h1>
+        <p id="sceneSub">Spot the difference</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="k">Level</span><span class="v" id="levelVal">1 / 6</span></div>
+      <div class="stat big"><span class="k">Left to find</span><span class="v" id="leftVal">6</span></div>
+      <div class="stat"><span class="k">Score</span><span class="v" id="scoreVal">0</span></div>
+      <div class="stat"><span class="k">Streak</span><span class="v" id="streakVal">×1</span></div>
+      <div class="stat"><span class="k">Lives</span><span class="v" id="livesVal">❤️❤️❤️</span></div>
+      <div class="stat timer"><span class="k">Time</span><span class="v" id="timeVal">2:30</span></div>
+    </div>
+    <div class="actions">
+      <button id="hintBtn" title="Hint (H) — costs 150 pts">💡 Hint</button>
+      <button id="soundBtn" title="Sound on/off (M)">🔊</button>
+      <button id="restartBtn" title="Restart level (R)">↺</button>
+    </div>
+  </header>
+
+  <div id="timerBar"><div id="timerFill"></div></div>
+
+  <main id="stage">
+    <figure class="panel">
+      <figcaption>Original</figcaption>
+      <div class="canvasWrap"><canvas id="cvA" width="800" height="600"></canvas></div>
+    </figure>
+    <figure class="panel">
+      <figcaption>Spot the changes →</figcaption>
+      <div class="canvasWrap"><canvas id="cvB" width="800" height="600"></canvas></div>
+    </figure>
+  </main>
+
+  <footer id="bar">
+    <div id="foundDots" aria-label="differences found"></div>
+    <p id="msg">Click a difference on either picture. Wrong clicks cost a life and 5 seconds!</p>
+    <div id="levelDots"></div>
+  </footer>
+
+  <div id="overlay" class="show">
+    <div class="card">
+      <div class="cardEmoji" id="ovEmoji">🎡</div>
+      <h2 id="ovTitle">Pasar Malam Detective</h2>
+      <p id="ovText">Six hand-drawn scenes hide <b>36 sneaky differences</b> — a missing lantern,
+      a cat that changed colour, a clock that jumped two hours…<br><br>
+      🔍 Click differences on <b>either</b> picture &nbsp;·&nbsp; 💡 Hints cost 150 pts<br>
+      ❌ Wrong clicks cost a life + 5s &nbsp;·&nbsp; 🔥 Fast finds build your streak multiplier</p>
+      <div id="ovLevels"></div>
+      <button id="ovBtn">▶&nbsp; Start investigating</button>
+      <p class="keys">Keys: <b>H</b> hint · <b>R</b> restart · <b>M</b> mute · <b>Space</b> continue</p>
+    </div>
+  </div>
+  <div id="toast"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
